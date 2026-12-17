@@ -23,11 +23,26 @@ fun main() {
     }
 
     val row = num - 1
-    var sum = 0L
+    var sum = 0
     for (j in 0 until months) {
         sum += income[row][j]
     }
     val average = sum.toDouble() / months
 
     println("Среднемесячный доход магазина №$num: ${"%.2f".format(average)} руб.")
+
+    //Одномерный массив
+
+    val size = 10
+
+    val array = IntArray(size) { Random.nextInt(1, 100) }
+
+    println("Массив: ${array.joinToString(", ")}")
+
+    var sum1 = 0
+    for (i in 1 until size step 2) {
+        sum1 += array[i]
+    }
+
+    println("Сумма 2-го, 4-го, 6-го и т. д. элементов: $sum1")
 }
